@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Álbum de casamento de A & S. Compartilhe as suas fotos da festa: cada convidado tem a sua pasta.">
+  <title>A &amp; S · Álbum de Casamento</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2389cff0'/%3E%3Ctext x='50' y='64' font-size='40' font-family='Georgia,serif' text-anchor='middle' fill='%23fff'%3EA%26S%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var t = localStorage.getItem("tema");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Cabeçalho: título e envio de fotos -->
+  <header>
+    <div class="monograma" aria-hidden="true">
+      <span>A</span><i>&amp;</i><span>S</span>
+    </div>
+    <h1>
+      Álbum de Casamento
+      <small>Compartilhe com a gente os melhores momentos</small>
+    </h1>
+
+    <div class="upload">
+      <label class="sr-only" for="autor">Seu nome</label>
+      <input id="autor" type="text" placeholder="Seu nome" maxlength="40" list="nomes" autocomplete="name">
+      <datalist id="nomes"></datalist>
+
+      <label class="sr-only" for="arquivos">Escolher fotos</label>
+      <input id="arquivos" type="file" accept="image/*" multiple hidden>
+      <button class="btn" id="btnAdd" type="button">+ Adicionar fotos</button>
+      <button class="btn-tema" id="btnTema" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro">🌙</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- Barra lateral: lista de pastas -->
+    <aside>
+      <h2 id="rotuloPastas">Pastas</h2>
+      <nav class="pastas" id="pastas" aria-labelledby="rotuloPastas"></nav>
+    </aside>
+
+    <!-- Conteúdo principal: avisos, filtros e fotos -->
+    <main>
+      <div id="aviso" role="status" aria-live="polite"></div>
+
+      <form class="tools" role="search" onsubmit="return false">
+        <label class="sr-only" for="busca">Buscar fotos</label>
+        <input id="busca" type="search" placeholder="Buscar pelo nome da foto…">
+
+        <label class="sr-only" for="ordem">Ordenar por</label>
+        <select id="ordem">
+          <option value="novas">Mais recentes</option>
+          <option value="antigas">Mais antigas</option>
+        </select>
+      </form>
+
+      <section aria-labelledby="tituloPasta">
+        <div class="titulo">
+          <h2 id="tituloPasta">Todas as fotos</h2>
+          <span id="contagem" aria-live="polite"></span>
+        </div>
+        <div class="grade" id="grade"></div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Visualizador de foto em tela cheia -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbInfo">
+    <img id="lbImg" alt="">
+    <p id="lbInfo"></p>
+    <div class="linha">
+      <button id="lbFechar" type="button">Fechar</button>
+      <button id="lbExcluir" class="perigo" type="button">Excluir</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

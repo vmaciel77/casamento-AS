@@ -1,0 +1,515 @@
+/* ==========================================================================
+   ÁLBUM DE CASAMENTO A & S — style.css
+   Índice
+   1. Tokens (variáveis)
+   2. Reset e base
+   3. Layout (cabeçalho, grade da página)
+   4. Componentes
+      4.1 Monograma e título
+      4.2 Botões e campos
+      4.3 Barra lateral e pastas
+      4.4 Ferramentas e título da seção
+      4.5 Grade de fotos
+      4.6 Avisos e estado vazio
+      4.7 Lightbox
+   5. Acessibilidade
+   6. Responsivo
+   ========================================================================== */
+
+
+/* 1. TOKENS
+   ========================================================================== */
+:root {
+  /* Cores: azul bebê */
+  --cor-fundo:      #f3f9fd;
+  --cor-superficie: #ffffff;
+  --cor-texto:      #2b3f52;
+  --cor-suave:      #70879b;
+  --cor-borda:      #d5e7f4;
+  --cor-destaque:   #89cff0;          /* azul bebê */
+  --cor-destaque-forte: #5eb6e4;
+  --cor-sobre-destaque: #17344c;
+  --cor-realce:     #e6f4fc;          /* fundo suave ao passar o mouse */
+  --cor-perigo:     #d64545;
+  --cor-overlay:    rgba(14, 30, 46, .9);
+  --sombra:         0 6px 24px rgba(94, 182, 228, .15);
+
+  /* Espaçamento */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 40px;
+
+  /* Forma */
+  --raio-sm: 8px;
+  --raio-md: 12px;
+  --raio-lg: 18px;
+  --raio-pilula: 999px;
+
+  /* Tipografia */
+  --fonte: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --texto-xs: 12px;
+  --texto-sm: 13px;
+  --texto-md: 15px;
+  --texto-lg: 22px;
+
+  /* Layout */
+  --largura-max: 1200px;
+  --largura-lateral: 260px;
+  --tamanho-miniatura: 180px;
+}
+
+/* Modo escuro: automático (tema do aparelho) ou escolhido pelo botão.
+   data-theme="dark" / "light" no <html> tem prioridade sobre o aparelho. */
+:root:not([data-theme="light"]) { color-scheme: light dark; }
+:root[data-theme="dark"]        { color-scheme: dark; }
+:root[data-theme="light"]       { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cor-fundo:      #0d1a27;
+    --cor-superficie: #14263a;
+    --cor-texto:      #e9f3fb;
+    --cor-suave:      #93aabd;
+    --cor-borda:      #243a50;
+    --cor-destaque:   #89cff0;
+    --cor-destaque-forte: #a6dcf6;
+    --cor-sobre-destaque: #0d1a27;
+    --cor-realce:     #1b3249;
+    --sombra:         0 6px 24px rgba(0, 0, 0, .35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --cor-fundo:      #0d1a27;
+  --cor-superficie: #14263a;
+  --cor-texto:      #e9f3fb;
+  --cor-suave:      #93aabd;
+  --cor-borda:      #243a50;
+  --cor-destaque:   #89cff0;
+  --cor-destaque-forte: #a6dcf6;
+  --cor-sobre-destaque: #0d1a27;
+  --cor-realce:     #1b3249;
+  --sombra:         0 6px 24px rgba(0, 0, 0, .35);
+}
+
+
+/* 2. RESET E BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: var(--texto-md) / 1.5 var(--fonte);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+
+/* 3. LAYOUT
+   ========================================================================== */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-6) var(--esp-5) var(--esp-5);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, var(--cor-realce), transparent 70%),
+    var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: var(--largura-lateral) 1fr;
+  gap: var(--esp-5);
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: var(--esp-5);
+}
+
+
+/* 4. COMPONENTES
+   ========================================================================== */
+
+/* 4.1 Monograma e título -------------------------------------------------- */
+.monograma {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  width: 104px;
+  height: 104px;
+  font-family: var(--fonte-titulo);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--cor-sobre-destaque);
+  background: var(--cor-destaque);
+  border: 3px solid var(--cor-superficie);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cor-destaque), var(--sombra);
+}
+
+.monograma i {
+  font-size: 24px;
+  font-style: italic;
+  opacity: .8;
+}
+
+header h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: .02em;
+}
+
+header h1 small {
+  display: block;
+  margin-top: var(--esp-1);
+  font-family: var(--fonte);
+  font-size: var(--texto-sm);
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cor-suave);
+}
+
+
+/* 4.2 Botões e campos ----------------------------------------------------- */
+input,
+select {
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+}
+
+select {
+  padding-right: var(--esp-3);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cor-destaque-forte);
+  outline-offset: 2px;
+}
+
+.btn {
+  padding: var(--esp-3) var(--esp-5);
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font-weight: 600;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  box-shadow: var(--sombra);
+  transition: background .2s, transform .2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--cor-destaque-forte);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.btn-tema {
+  padding: var(--esp-3);
+  line-height: 1;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+}
+
+.btn-tema:hover {
+  background: var(--cor-realce);
+}
+
+
+/* 4.3 Barra lateral e pastas --------------------------------------------- */
+aside {
+  align-self: start;
+  padding: var(--esp-3);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra);
+}
+
+aside h2 {
+  margin: var(--esp-1) var(--esp-2) var(--esp-2);
+  font-family: var(--fonte);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cor-suave);
+}
+
+.pastas {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pasta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  padding: var(--esp-2) var(--esp-3);
+  background: none;
+  border: 0;
+  border-radius: var(--raio-md);
+  text-align: left;
+  transition: background .15s;
+}
+
+.pasta:hover {
+  background: var(--cor-realce);
+}
+
+.pasta.ativa {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font-weight: 500;
+}
+
+.pasta .nome {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pasta .qtd {
+  font-size: var(--texto-xs);
+  opacity: .75;
+}
+
+
+/* 4.4 Ferramentas e título da seção -------------------------------------- */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+.tools input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.titulo {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-3);
+}
+
+.titulo h2 {
+  font-size: var(--texto-lg);
+  font-style: italic;
+}
+
+.titulo span {
+  font-size: var(--texto-sm);
+  color: var(--cor-suave);
+}
+
+
+/* 4.5 Grade de fotos ------------------------------------------------------ */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tamanho-miniatura), 1fr));
+  gap: var(--esp-3);
+}
+
+.foto {
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.foto:hover {
+  transform: translateY(-3px);
+}
+
+.foto img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.foto .leg {
+  padding: var(--esp-2) var(--esp-3);
+  overflow: hidden;
+  font-size: var(--texto-xs);
+  color: var(--cor-suave);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* 4.6 Avisos e estado vazio ---------------------------------------------- */
+.msg {
+  margin-bottom: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-realce);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  color: var(--cor-texto);
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  padding: var(--esp-6) var(--esp-5);
+  border: 2px dashed var(--cor-destaque);
+  border-radius: var(--raio-lg);
+  text-align: center;
+  color: var(--cor-suave);
+}
+
+
+/* 4.7 Lightbox ------------------------------------------------------------ */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  background: var(--cor-overlay);
+}
+
+#lightbox.aberto {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: var(--raio-md);
+}
+
+#lbInfo {
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}
+
+#lightbox .linha {
+  display: flex;
+  gap: var(--esp-3);
+}
+
+#lightbox button {
+  padding: var(--esp-2) var(--esp-5);
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+#lightbox button.perigo {
+  background: var(--cor-perigo);
+}
+
+
+/* 5. ACESSIBILIDADE
+   ========================================================================== */
+/* esconde visualmente, mas mantém para leitores de tela (rótulos dos campos) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+
+/* 6. RESPONSIVO
+   ========================================================================== */
+@media (max-width: 760px) {
+  header {
+    padding: var(--esp-5) var(--esp-3) var(--esp-4);
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .wrap {
+    grid-template-columns: 1fr;
+    padding: var(--esp-3);
+  }
+
+  /* pastas viram uma faixa rolável na horizontal */
+  .pastas {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .pasta {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
